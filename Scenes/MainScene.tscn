@@ -1,0 +1,111 @@
+[gd_scene load_steps=15 format=3 uid="uid://c0j4xi2kxxlp1"]
+
+[ext_resource type="Script" uid="uid://fadhosnd2iwr" path="res://Scripts/GameController.gd" id="1_7rqgy"]
+[ext_resource type="PackedScene" uid="uid://bix3stkvsi7gt" path="res://Scenes/Player.tscn" id="2_qxria"]
+[ext_resource type="PackedScene" uid="uid://73emrg4m04oj" path="res://Scenes/Enemy.tscn" id="3_y4jh7"]
+[ext_resource type="Script" uid="uid://t6ep5eonbt7h" path="res://Scripts/CustomCamera.gd" id="4_q68mp"]
+[ext_resource type="Script" uid="uid://cnvua7362e78j" path="res://Scripts/HUD.gd" id="5_qxria"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_l4713"]
+vertices = PackedVector3Array(-14.5, 0.5, -14.5, -14.5, 0.5, 14.5, 14.5, 0.5, 14.5, 14.5, 0.5, -14.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_udokr"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l4713"]
+albedo_color = Color(0.263139, 0.461401, 0.307809, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l4713"]
+size = Vector3(30, 1, 30)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_64soo"]
+albedo_color = Color(0.596919, 0.294007, 0.27122, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_umdxf"]
+material = SubResource("StandardMaterial3D_64soo")
+
+[sub_resource type="LabelSettings" id="LabelSettings_15qo1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qxria"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y4jh7"]
+bg_color = Color(0.121569, 0.905882, 0.25098, 1)
+
+[node name="Root" type="Node3D"]
+script = ExtResource("1_7rqgy")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.151261, 0.988494, 0, -0.988494, 0.151261, 0, 0, 0)
+
+[node name="Player" parent="." instance=ExtResource("2_qxria")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_l4713")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D"]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+mesh = SubResource("PlaneMesh_udokr")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_l4713")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("BoxShape3D_l4713")
+
+[node name="TargetMarker" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+visible = false
+mesh = SubResource("PlaneMesh_umdxf")
+
+[node name="Enemy" parent="." instance=ExtResource("3_y4jh7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.69909, 1, 9.67185)
+move_speed = 2.0
+target_path = NodePath("../Player")
+enemy_name = "Norsu"
+
+[node name="Enemy2" parent="." instance=ExtResource("3_y4jh7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9915, 1, 9.67185)
+move_speed = 2.0
+target_path = NodePath("../Player")
+enemy_name = "Kaivuri"
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 19, 10)
+script = ExtResource("4_q68mp")
+target = NodePath("../Player")
+
+[node name="UI_Canvas" type="CanvasLayer" parent="."]
+
+[node name="HoverLabel" type="Label" parent="UI_Canvas"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+label_settings = SubResource("LabelSettings_15qo1")
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="UI_Canvas"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+script = ExtResource("5_qxria")
+
+[node name="EnemyHealthBar" type="ProgressBar" parent="UI_Canvas/Control"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 500.0
+offset_top = 30.0
+offset_right = -500.0
+offset_bottom = 57.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_qxria")
+theme_override_styles/fill = SubResource("StyleBoxFlat_y4jh7")
+max_value = 5.0
+show_percentage = false

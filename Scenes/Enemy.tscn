@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://73emrg4m04oj"]
+
+[ext_resource type="Script" uid="uid://mqrw57qv706w" path="res://Scripts/EnemyAI.gd" id="1_7k104"]
+[ext_resource type="Script" uid="uid://du6180y3bwofg" path="res://Scripts/Damageable.gd" id="2_1f0kj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iifgy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4gyqm"]
+albedo_color = Color(0.791311, 0.177582, 0.110582, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qi2p4"]
+material = SubResource("StandardMaterial3D_4gyqm")
+
+[node name="Enemy" type="CharacterBody3D"]
+script = ExtResource("1_7k104")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_iifgy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_qi2p4")
+skeleton = NodePath("")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+
+[node name="Damageable" type="Node" parent="."]
+script = ExtResource("2_1f0kj")
+max_health = 5

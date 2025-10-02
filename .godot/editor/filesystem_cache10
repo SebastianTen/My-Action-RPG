@@ -1,0 +1,16 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1759414968
+icon.svg::CompressedTexture2D/CompressedTexture2D::3176221938058089806::1757836556::1757836569::1::::<><><>0<>0<>7d46a2565fdc54f814ca3a71d36bee03<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://Scenes/::1759414603
+Enemy.tscn::PackedScene::2304110774529093505::1759414591::0::1::::<><><>0<>0<><>::uid://mqrw57qv706w::::res://Scripts/EnemyAI.gd<>uid://du6180y3bwofg::::res://Scripts/Damageable.gd
+MainScene.tscn::PackedScene::6547944186556117356::1759414603::0::1::::<><><>0<>0<><>::uid://fadhosnd2iwr::::res://Scripts/GameController.gd<>uid://bix3stkvsi7gt::::res://Scenes/Player.tscn<>uid://73emrg4m04oj::::res://Scenes/Enemy.tscn<>uid://t6ep5eonbt7h::::res://Scripts/CustomCamera.gd<>uid://cnvua7362e78j::::res://Scripts/HUD.gd
+Player.tscn::PackedScene::2997145355598730591::1759414591::0::1::::<><><>0<>0<><>::uid://daopnt2d26f06::::res://Scripts/SwingWeapon.gd<>uid://dxx7grm5luape::::res://Scripts/Player.gd<>uid://du6180y3bwofg::::res://Scripts/Damageable.gd<>uid://b34qo5xmvvo7e::::res://Scripts/CollisionWeapon.gd
+::res://Scripts/::1759414574
+CollisionWeapon.gd::GDScript/GDScript::4412573345229809972::1758559108::0::1::::<>Area3D<><>0<>0<><>::
+CustomCamera.gd::GDScript::1397854976911360299::1759408788::0::1::::<>Camera3D<><>0<>0<><>::
+Damageable.gd::GDScript::8628673558660062376::1759406773::0::1::::Damageable<>Node<><>0<>0<><>::
+EnemyAI.gd::GDScript::876369269954845800::1759408856::0::1::::<>CharacterBody3D<><>0<>0<><>::
+GameController.gd::GDScript::351139633454917829::1759409075::0::1::::<>Node3D<><>0<>0<><>::
+HUD.gd::GDScript/GDScript::5729864332817710491::1759411991::0::1::::<>Control<><>0<>0<><>::
+Player.gd::GDScript/GDScript::8823040714442533522::1758728189::0::1::::<>CharacterBody3D<><>0<>0<><>::
+SwingWeapon.gd::GDScript/GDScript::7189098349675385037::1758728007::0::1::::<>Node3D<><>0<>0<><>::

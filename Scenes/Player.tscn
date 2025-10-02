@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://bix3stkvsi7gt"]
+
+[ext_resource type="Script" uid="uid://daopnt2d26f06" path="res://Scripts/SwingWeapon.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://dxx7grm5luape" path="res://Scripts/Player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://du6180y3bwofg" path="res://Scripts/Damageable.gd" id="2_vgqql"]
+[ext_resource type="Script" uid="uid://b34qo5xmvvo7e" path="res://Scripts/CollisionWeapon.gd" id="3_6t5aa"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_64soo"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sh265"]
+size = Vector3(0.2, 0.2, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sh265"]
+size = Vector3(0.2, 0.2, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_l4713"]
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_onrkg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_64soo")
+
+[node name="Pivot_Point" type="Node3D" parent="."]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 0, 0, 0.5)
+script = ExtResource("1_4flbx")
+
+[node name="Area3D" type="Area3D" parent="Pivot_Point"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 1)
+collision_layer = 128
+collision_mask = 65
+script = ExtResource("3_6t5aa")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pivot_Point/Area3D"]
+mesh = SubResource("BoxMesh_sh265")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pivot_Point/Area3D"]
+shape = SubResource("BoxShape3D_sh265")
+
+[node name="Damageable" type="Node3D" parent="."]
+script = ExtResource("2_vgqql")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_l4713")
+
+[node name="Nose" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.2, 0, 0, 0, -8.74228e-09, -0.2, 0, 0.2, -8.74228e-09, 0, 0.5, 0.5)
+mesh = SubResource("CapsuleMesh_l4713")

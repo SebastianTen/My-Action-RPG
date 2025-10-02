@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.import/
+.export/
+.export_templates/
+*.import
+*.tmp
+*.log
+*.imported
+*.user
+*.godot/mono/
